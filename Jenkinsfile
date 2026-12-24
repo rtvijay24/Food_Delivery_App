@@ -1,10 +1,6 @@
-
 pipeline {
-    agent any
 
-    options {
-        timestamps()
-    }
+    agent any
 
     environment {
         STAGING_DIR = 'C:\\Jenkins\\staging\\Food-Delivery-App'
@@ -12,6 +8,7 @@ pipeline {
 
     stages {
 
+        // Stage 1: Checkout
         stage('1. Checkout') {
             steps {
                 echo 'Retrieving source code from GitHub'
@@ -19,6 +16,7 @@ pipeline {
             }
         }
 
+        // Stage 2: Validation
         stage('2. Validation') {
             steps {
                 echo 'Validating application files'
@@ -44,6 +42,7 @@ pipeline {
             }
         }
 
+        // Stage 3: Build and Package
         stage('3. Build and Package') {
             steps {
                 echo 'Creating application package'
@@ -66,6 +65,7 @@ pipeline {
             }
         }
 
+        // Stage 4: Deploy to Staging
         stage('4. Deploy to Staging') {
             steps {
                 echo 'Deploying application to staging'
@@ -89,6 +89,7 @@ pipeline {
             }
         }
 
+        // Stage 5: Smoke Testing
         stage('5. Smoke Testing') {
             steps {
                 echo 'Checking staging deployment'
@@ -127,4 +128,3 @@ pipeline {
         }
     }
 }
-
